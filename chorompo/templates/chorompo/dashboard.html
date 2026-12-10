@@ -1,5 +1,5 @@
 {% extends 'chorompo/base.html' %}
-{% block title %}Sua clínica | Chorompo{% endblock %}
+{% block title %}Sua clínica | clinicalUP{% endblock %}
 {% block content %}
 <section class="page-heading"><span class="eyebrow">{{ company.name }}</span><h1>Seu espaço para cuidar da gestão.</h1><p>Escolha um módulo para começar o dia.</p></section>
 <div class="stats-grid">{% for stat in stats %}<article class="stat-card"><span>{{ stat.label }}</span><strong>{{ stat.value }}</strong><small>Visão atual da clínica</small></article>{% endfor %}</div>

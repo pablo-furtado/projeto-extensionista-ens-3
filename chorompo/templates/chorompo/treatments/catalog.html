@@ -1,5 +1,5 @@
 {% extends 'chorompo/base.html' %}
-{% block title %}Catálogo de tratamentos | Chorompo{% endblock %}
+{% block title %}Catálogo de tratamentos | clinicalUP{% endblock %}
 {% block content %}
 <section class="page-heading heading-actions"><div><span class="eyebrow">{{ company.name }} · CONFIGURAÇÕES</span><h1>Catálogo da clínica</h1><p>Cadastre os tratamentos, a duração e o preço por sessão.</p></div><a class="primary-button" href="{% url 'chorompo:treatment_company_create' %}">+ Cadastro de tratamentos</a></section>
 {% include 'chorompo/treatments/nav.html' %}

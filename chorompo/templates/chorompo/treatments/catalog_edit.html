@@ -1,5 +1,5 @@
 {% extends 'chorompo/base.html' %}
-{% block title %}{% if item %}Editar{% else %}Cadastrar{% endif %} tratamento | Chorompo{% endblock %}
+{% block title %}{% if item %}Editar{% else %}Cadastrar{% endif %} tratamento | clinicalUP{% endblock %}
 {% block content %}
 {% include 'chorompo/treatments/nav.html' %}
 <section class="form-card edit-card"><span class="eyebrow">CATÁLOGO DA CLÍNICA</span><h1>{% if item %}Editar tratamento{% else %}Cadastrar tratamento{% endif %}</h1><form method="post" novalidate>{% csrf_token %}{% include 'chorompo/includes/fields.html' %}<div class="form-actions"><a href="{% url 'chorompo:treatments' %}" class="secondary-button">Voltar ao catálogo</a><button type="submit" class="compact-button">{% if item %}Salvar alterações{% else %}Adicionar ao catálogo{% endif %}</button></div></form></section>

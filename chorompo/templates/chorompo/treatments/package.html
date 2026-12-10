@@ -1,5 +1,5 @@
 {% extends 'chorompo/base.html' %}
-{% block title %}{{ package.name }} | Chorompo{% endblock %}
+{% block title %}{{ package.name }} | clinicalUP{% endblock %}
 {% block content %}
 {% include 'chorompo/treatments/nav.html' %}
 <section class="page-heading"><span class="eyebrow">PACOTE #{{ package.pk }} · {{ package.patient.name }}</span><h1>{{ package.name }}</h1><p>Compra registrada em {{ package.created_at|date:"d/m/Y H:i" }}.</p></section>

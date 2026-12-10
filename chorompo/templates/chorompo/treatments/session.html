@@ -1,5 +1,5 @@
 {% extends 'chorompo/base.html' %}
-{% block title %}Sessão {{ session.session_number }} | Chorompo{% endblock %}
+{% block title %}Sessão {{ session.session_number }} | clinicalUP{% endblock %}
 {% block content %}
 {% include 'chorompo/treatments/nav.html' %}
 <a href="{% url 'chorompo:treatment_detail' session.treatment_id %}">← Todas as sessões deste tratamento</a>

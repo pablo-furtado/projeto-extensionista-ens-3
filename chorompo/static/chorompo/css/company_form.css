@@ -2,10 +2,15 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #f5f7f3; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
 .site-header { max-width: 1200px; margin: auto; padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: block; position: relative; width: 220px; height: 72px; overflow: hidden; flex-shrink: 0; }
-/* Frame the supplied thumbnail's logo without changing the source image. */
-.brand-image { position: absolute; width: 100%; max-width: none; height: auto; left: 50%; top: 50%; transform: translate(-51%, -51%); }
-@media (max-width: 680px) { .brand { width: 175px; height: 58px; } }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--green); text-decoration: none; flex-shrink: 0; }
+.brand-image { width: 52px; height: 52px; flex-shrink: 0; }
+.brand-text { display: flex; flex-direction: column; gap: 2px; }
+.brand-name { font-size: 30px; font-weight: 750; line-height: 1; letter-spacing: -1px; }
+.brand-tagline { color: var(--muted); font-size: 11px; line-height: 1.2; }
+@media (max-width: 680px) {
+    .brand-image { width: 40px; height: 40px; }
+    .brand-name { font-size: 24px; }
+}
 .header-caption { font-size: 13px; color: var(--muted); }
 .layout { max-width: 1200px; margin: 34px auto 55px; padding: 0 40px; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 80px; }
 .intro { position: relative; padding: 20px 0; }
@@ -42,4 +47,4 @@ button span { font-size: 20px; }
 .has-error .form-input { border-color: #ba4941; }
 footer { padding: 20px 24px 30px; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.6; }
 @media (max-width: 850px) { .layout { gap: 36px; padding: 0 24px; } .site-header { padding: 25px 24px; } .form-card { padding: 26px; } }
-@media (max-width: 680px) { .layout { grid-template-columns: 1fr; margin-top: 10px; gap: 25px; max-width: 520px; } .intro { padding: 0; } h1 { font-size: 34px; } .intro-note, .decoration { display: none; } .intro > p { margin-bottom: 0; } .header-caption { font-size: 11px; } .brand { font-size: 25px; } .fields { grid-template-columns: 1fr; } .form-card { padding: 25px 20px; } h2 { font-size: 25px; } }
+@media (max-width: 680px) { .layout { grid-template-columns: 1fr; margin-top: 10px; gap: 25px; max-width: 520px; } .intro { padding: 0; } h1 { font-size: 34px; } .intro-note, .decoration { display: none; } .intro > p { margin-bottom: 0; } .header-caption { font-size: 11px; } .fields { grid-template-columns: 1fr; } .form-card { padding: 25px 20px; } h2 { font-size: 25px; } }

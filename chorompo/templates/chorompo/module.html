@@ -1,5 +1,5 @@
 {% extends 'chorompo/base.html' %}
-{% block title %}{{ title }} | Chorompo{% endblock %}
+{% block title %}{{ title }} | clinicalUP{% endblock %}
 {% block content %}
 <section class="page-heading heading-actions"><div><span class="eyebrow">{{ company.name }}</span><h1>{{ title }}</h1><p>Consulte os registros da clínica ou adicione um novo cadastro.</p></div><button type="button" class="primary-button compact-button" data-modal-open="create-record-modal">+ {% if active_module == 'employees' %}Novo funcionário{% else %}Novo paciente{% endif %}</button></section>
 {% if can_manage_treatments and active_module == 'patients' %}<p class="form-description"><a href="{% url 'chorompo:treatment_purchases' %}">Vincular tratamentos aos pacientes e acompanhar sessões →</a></p>{% endif %}

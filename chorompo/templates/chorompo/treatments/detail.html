@@ -1,5 +1,5 @@
 {% extends 'chorompo/base.html' %}
-{% block title %}Sessões de {{ treatment.patient.name }} | Chorompo{% endblock %}
+{% block title %}Sessões de {{ treatment.patient.name }} | clinicalUP{% endblock %}
 {% block content %}
 {% include 'chorompo/treatments/nav.html' %}
 {% if treatment.package_id %}<p><a href="{% url 'chorompo:treatment_package_detail' treatment.package_id %}">← Ver pacote de compra #{{ treatment.package_id }}</a></p>{% endif %}

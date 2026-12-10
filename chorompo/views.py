@@ -88,7 +88,7 @@ def registration_start(request):
             url = request.build_absolute_uri(reverse("chorompo:registration_verify", args=[registration_token(company)]))
             try:
                 send_mail(
-                    "Continue o cadastro da sua clínica na Chorompo",
+                    "Continue o cadastro da sua clínica na clinicalUP",
                     f"Para criar o primeiro administrador da sua clínica, acesse:\n\n{url}\n\nO link expira em uma hora. Se você não solicitou o cadastro, ignore esta mensagem.",
                     settings.DEFAULT_FROM_EMAIL, [company.email], fail_silently=False,
                 )
