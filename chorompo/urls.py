@@ -7,7 +7,7 @@ from . import agenda_views, management_views, treatment_views, views
 app_name = "chorompo"
 
 urlpatterns = [
-    path("", RedirectView.as_view(pattern_name="chorompo:company_create", permanent=False)),
+    path("", RedirectView.as_view(pattern_name="chorompo:login", permanent=False)),
     path("empresas/cadastro/", views.company_create, name="company_create"),
     path("cadastro/", views.registration_start, name="registration_start"),
     path("cadastro/confirmar/<str:token>/", views.registration_verify, name="registration_verify"),

@@ -11,15 +11,16 @@
     <link rel="stylesheet" href="{% static 'chorompo/css/modals.css' %}">
     <link rel="stylesheet" href="{% static 'chorompo/css/navigation.css' %}">
     <link rel="stylesheet" href="{% static 'chorompo/css/agenda.css' %}">
+    {% block extra_head %}{% endblock %}
 </head>
 <body {% if modules and company.onboarding_completed %}class="platform-body"{% endif %}>
     <header class="site-header">
-        <a class="brand" href="{% url 'chorompo:dashboard' %}" aria-label="clinicalUP, início">{% include 'chorompo/includes/brand.html' %}</a>
+        <a class="brand" href="{% if user.is_authenticated %}{% url 'chorompo:dashboard' %}{% else %}{% url 'chorompo:login' %}{% endif %}" aria-label="clinicalUP, início">{% include 'chorompo/includes/brand.html' %}</a>
         <div class="header-actions">
             {% if user.is_authenticated %}
                 <span class="user-avatar" aria-hidden="true">{{ user.username|first|upper }}</span><span>{{ user.get_short_name|default:user.username }}</span>
                 <form method="post" action="{% url 'chorompo:logout' %}">{% csrf_token %}<button class="text-button" type="submit">Sair</button></form>
-            {% else %}<a href="{% url 'chorompo:login' %}">Já tenho conta</a>{% endif %}
+            {% else %}{% block guest_header_action %}<a href="{% url 'chorompo:login' %}">Já tenho conta</a>{% endblock %}{% endif %}
         </div>
     </header>
     <main class="page-shell">

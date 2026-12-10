@@ -17,7 +17,10 @@ class CompanyRegistrationTests(TestCase):
         }
 
     def test_page_and_home_redirect(self):
-        self.assertRedirects(self.client.get("/"), self.url)
+        response = self.client.get("/", follow=True)
+        self.assertRedirects(response, reverse("chorompo:login"))
+        registration_url = reverse("chorompo:registration_start")
+        self.assertContains(response, f'href="{registration_url}"')
         response = self.client.get(self.url)
         self.assertContains(response, "Cadastre sua clínica")
         self.assertContains(response, "csrfmiddlewaretoken")

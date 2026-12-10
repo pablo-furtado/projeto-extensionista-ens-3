@@ -1,15 +1,24 @@
 {% extends 'chorompo/base.html' %}
+{% load static %}
 {% block title %}Entrar | clinicalUP{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'chorompo/css/login.css' %}">{% endblock %}
+{% block guest_header_action %}{% endblock %}
 {% block content %}
-<section class="form-card narrow-card">
-    <span class="eyebrow">BEM-VINDO DE VOLTA</span>
-    <h1>Entre na sua clínica</h1>
-    <p class="form-description">Use o nome de usuário e a senha definidos no cadastro do seu perfil.</p>
-    <form method="post" novalidate>
-        {% csrf_token %}{% include 'chorompo/includes/fields.html' %}
-        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-        <button type="submit">Entrar na plataforma <span aria-hidden="true">→</span></button>
-    </form>
-    <p class="form-footnote">Primeiro acesso? <a href="{% url 'chorompo:registration_start' %}">Criar ou continuar cadastro</a></p>
-</section>
+<div class="login-layout">
+    <section class="form-card login-card" aria-labelledby="login-heading">
+        <h1 id="login-heading">Entre na sua clínica</h1>
+        <p class="form-description">Acesse com seu nome de usuário e senha.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include 'chorompo/includes/fields.html' %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <button type="submit">Entrar <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+    <section class="login-registration" aria-labelledby="registration-heading">
+        <h2 id="registration-heading">Ainda não tem cadastro?</h2>
+        <p>Informe o e-mail da sua clínica para iniciar ou retomar o cadastro.</p>
+        <a class="secondary-button" href="{% url 'chorompo:registration_start' %}">Ir para o cadastro <span aria-hidden="true">→</span></a>
+    </section>
+</div>
 {% endblock %}
